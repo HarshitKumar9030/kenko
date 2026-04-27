@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-background: #F9F8F3;
+  --color-foreground: #323E2F;
+  --font-outfit: var(--font-outfit), sans-serif;
+  --font-manrope: var(--font-manrope), sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @theme {
+    --color-background: #2D332B;
+    --color-foreground: #EFEFEA;
   }
 }
 
+:root {
+  --background: var(--color-background);
+  --foreground: var(--color-foreground);
+}
+
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  font-family: var(--font-manrope);
+  border-width: 0 !important;
+  box-shadow: none !important;
+  scroll-behavior: auto; /* Required by lenis */
+}
+
+/* Base style overrides to enforce no borders/shadows */
+*, *::before, *::after {
+  border-width: 0;
+  border-color: transparent;
+  box-shadow: none !important;
+}
+
+/* Headings use the Outfit font */
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-outfit);
+}
+
+/* Lenis Recommended */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }
